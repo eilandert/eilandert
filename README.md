@@ -11,19 +11,17 @@ can end up with two sets of patches and a test harness.
 - [nginx packages][nginx-packages] and [Angie packages][angie-packages] ship
   HTTP/3 builds and dynamic modules. The [APT package index][packages] covers
   the rest of the Linux web and mail stack.
-- [Webserver Hardening][hardening] collects patches and configuration for
-  nginx, Angie and OpenSSL. [Awesome nginx][awesome] points to distributions
-  and third-party modules for the next time you need one more directive.
-- [Lua for nginx][lua] is my fork of the OpenResty module.
-  [FreeANGIE][freeangie] is an experiment that puts Angie on FreeNGINX.
 - [Docker images][docker-hub] and [Docker build recipes][dockerized] are there
   if you'd rather start with a container.
 
 ## What I'm building at MyGuard Labs
 
-- [nginx-autocert-module][autocert] handles ACME certificates in nginx.
-  [nginx-cache-turbo-module][cache] handles edge page caching. The
-  [nginx-module-testkit][testkit] runs functional and leak tests on nginx and
+- [nginx-autocert-module][autocert] obtains and renews TLS certificates via ACME.
+- [nginx-autocompress-module][autocompress] is an adaptive HTTP compression
+  module in development. It adjusts compression to the response and server load.
+- [nginx-cache-turbo-module][cache] caches pages in shared memory and serves
+  stale responses while refreshing them.
+- [nginx-module-testkit][testkit] runs functional and leak tests on nginx and
   Angie. File descriptors can go missing without leaving a forwarding address.
 - [Mailstrix][mailstrix] scans mail attachments with YARA, including content
   buried in nested documents and archives. [Gozer][gozer] gives Rspamd a single
@@ -47,7 +45,7 @@ nginx bug, `nginx -V` makes a better introduction than “it worked yesterday”
 [angie-packages]: https://deb.myguard.nl/angie-modules-optimized-extended/
 [apt]: https://deb.myguard.nl/
 [autocert]: https://github.com/myguard-labs/nginx-autocert-module
-[awesome]: https://github.com/eilandert/awesome-nginx
+[autocompress]: https://github.com/myguard-labs/nginx-autocompress-module
 [botnet]: https://github.com/eilandert/Botnet.pm
 [cache]: https://github.com/myguard-labs/nginx-cache-turbo-module
 [contact]: https://deb.myguard.nl/contact/
@@ -56,11 +54,8 @@ nginx bug, `nginx -V` makes a better introduction than “it worked yesterday”
 [dockerized]: https://github.com/myguard-labs/dockerized
 [dshield]: https://github.com/eilandert/DShield.py
 [eatmydata]: https://github.com/eilandert/libeatmydata
-[freeangie]: https://github.com/eilandert/FreeANGIE
 [gozer]: https://github.com/myguard-labs/gozer
-[hardening]: https://github.com/eilandert/webserver-hardening
 [labs]: https://github.com/myguard-labs
-[lua]: https://github.com/eilandert/lua-nginx-module
 [mailstrix]: https://github.com/myguard-labs/mailstrix
 [nginx-packages]: https://deb.myguard.nl/nginx-modules/
 [packages]: https://deb.myguard.nl/packages/
